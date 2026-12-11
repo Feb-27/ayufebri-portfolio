@@ -1,94 +1,16 @@
-import {
-  SiHtml5, SiCss, SiJavascript, SiTypescript, SiReact,
-  SiTailwindcss, SiGit, SiNodedotjs, SiVite, SiFigma,
-} from "react-icons/si";
-import { FiGithub, FiLinkedin, FiTwitter, FiMail } from "react-icons/fi";
+import { FiInstagram, FiMail, FiEdit3, FiFilm, FiAperture, FiBox } from "react-icons/fi";
 import type { IconType } from "react-icons";
 
-/**
- * Edit this file to personalize the template.
- * No other files need to change for basic content updates.
- */
-
-export const site = {
-  name: "Your Name",
-  role: "Frontend Developer",
-  bio: "I craft minimal, accessible interfaces with a focus on performance and detail. Currently building things on the web with React & TypeScript.",
-  email: "hello@example.com",
-  location: "Earth",
-  cvUrl: "/cv.pdf",
-  // Replace with your Formspree endpoint: https://formspree.io
-  formspreeEndpoint: "https://formspree.io/f/your-id",
-};
-
-export const about = {
-  paragraphs: [
-    "Hi, I'm a frontend developer who enjoys building clean, fast and accessible products. I care about typography, micro-interactions, and the small details that make software feel right.",
-    "When I'm not coding, you'll find me reading design essays, taking long walks, or experimenting with side projects. I'm currently open to freelance and full-time opportunities.",
-  ],
-};
-
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  image: string;
-  demo: string;
-  github: string;
-};
-
+export const site = { name: "Ayu Febri", role: "Visual storyteller", bio: "I turn ideas into vivid digital experiences through images, motion, and a little bit of magic.", email: "lfebriasih@gmail.com", location: "Bali - Indonesia", cvUrl: "/cv.pdf", formspreeEndpoint: "https://formspree.io/f/your-id" };
+export const about = { paragraphs: ["I'm Ayu - a multidisciplinary creative who likes to move between a camera, a timeline, and a blank canvas. My work is rooted in curiosity, warm details, and stories that feel human.", "From campaign visuals to intimate short films, I build identities and experiences that invite people to pause, look closer, and feel something."] };
+export type Project = { id?: string; title: string; description: string; tags: string[]; image?: string; video?: string; assetType?: "photo" | "video"; year?: string; category?: string; demo?: string; github?: string };
 export const projects: Project[] = [
-  {
-    title: "Project One",
-    description: "A short description of what this project does and the problem it solves.",
-    tags: ["React", "TypeScript", "Tailwind"],
-    image: "/placeholder.svg",
-    demo: "https://example.com",
-    github: "https://github.com/your-username/project-one",
-  },
-  {
-    title: "Project Two",
-    description: "Another project highlighting your craft, with a focus on UX and performance.",
-    tags: ["Next.js", "Node", "Postgres"],
-    image: "/placeholder.svg",
-    demo: "https://example.com",
-    github: "https://github.com/your-username/project-two",
-  },
-  {
-    title: "Project Three",
-    description: "An open source library or tool you've built or contributed to.",
-    tags: ["Vite", "Library", "DX"],
-    image: "/placeholder.svg",
-    demo: "https://example.com",
-    github: "https://github.com/your-username/project-three",
-  },
+  { id: "quiet-mornings", title: "Quiet Mornings", description: "A visual diary about slow rituals, sunlit rooms, and finding beauty in ordinary days.", tags: ["Photography", "Film"], image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=85", video: "https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4", year: "2024", category: "Editorial / Film" },
+  { id: "forms-of-light", title: "Forms of Light", description: "A study of shadows, movement, and saturated color created for an independent fashion label.", tags: ["Art direction", "Campaign"], image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=85", video: "https://storage.googleapis.com/coverr-main/mp4/Footboys.mp4", year: "2023", category: "Campaign / Direction" },
+  { id: "the-long-way-home", title: "The Long Way Home", description: "A quiet portrait series exploring place, memory, and the landscapes we carry with us.", tags: ["Portraits", "Storytelling"], image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85", video: "https://storage.googleapis.com/coverr-main/mp4/Agua-natural.mp4", year: "2022", category: "Documentary / Photo" },
+  { id: "soft-geometry", title: "Soft Geometry", description: "Brand imagery for a homeware studio where playful forms meet calm, tactile materials.", tags: ["Branding", "Still life"], image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=85", video: "https://storage.googleapis.com/coverr-main/mp4/Working-from-home.mp4", year: "2022", category: "Brand / Still life" },
 ];
-
 export type Skill = { name: string; Icon: IconType };
-
-export const skills: Skill[] = [
-  { name: "HTML5", Icon: SiHtml5 },
-  { name: "CSS3", Icon: SiCss },
-  { name: "JavaScript", Icon: SiJavascript },
-  { name: "TypeScript", Icon: SiTypescript },
-  { name: "React", Icon: SiReact },
-  { name: "Tailwind", Icon: SiTailwindcss },
-  { name: "Node.js", Icon: SiNodedotjs },
-  { name: "Vite", Icon: SiVite },
-  { name: "Git", Icon: SiGit },
-  { name: "Figma", Icon: SiFigma },
-];
-
-export const socials = [
-  { name: "GitHub", href: "https://github.com/your-username", Icon: FiGithub },
-  { name: "LinkedIn", href: "https://linkedin.com/in/your-username", Icon: FiLinkedin },
-  { name: "Twitter", href: "https://twitter.com/your-username", Icon: FiTwitter },
-  { name: "Email", href: "mailto:hello@example.com", Icon: FiMail },
-];
-
-export const nav = [
-  { label: "Work", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+export const skills: Skill[] = [{ name: "Canva", Icon: FiEdit3 }, { name: "CapCut", Icon: FiFilm }, { name: "DaVinci Resolve", Icon: FiAperture }, { name: "Unity", Icon: FiBox }];
+export const socials = [{ name: "Instagram", href: "https://instagram.com/febrrii_02", Icon: FiInstagram }, { name: "Email", href: "mailto:" + site.email, Icon: FiMail }];
+export const nav = [{ label: "Work", href: "#projects" }, { label: "About", href: "#about" }, { label: "Contact", href: "#contact" }];

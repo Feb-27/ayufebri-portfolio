@@ -6,9 +6,8 @@ import { useEffect } from "react";
  */
 export function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".reveal");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible"));
+      document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => el.classList.add("is-visible"));
       return;
     }
     const io = new IntersectionObserver(
@@ -22,7 +21,23 @@ export function useReveal() {
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const observeRevealElements = (root: ParentNode) => {
+      if (root instanceof HTMLElement && root.matches(".reveal:not([data-reveal-observed])")) {
+        root.dataset.revealObserved = "true";
+        io.observe(root);
+      }
+      root.querySelectorAll<HTMLElement>(".reveal:not([data-reveal-observed])").forEach((el) => {
+        el.dataset.revealObserved = "true";
+        io.observe(el);
+      });
+    };
+    observeRevealElements(document);
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node instanceof HTMLElement) observeRevealElements(node);
+      }));
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => { mutations.disconnect(); io.disconnect(); };
   }, []);
 }
